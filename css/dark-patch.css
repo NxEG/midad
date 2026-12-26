@@ -1,0 +1,33 @@
+html.dark .editormd-toolbar,
+html.dark .editormd-toolbar-container,
+html.dark .editormd-menu{background:#1E1C18!important;border-color:#38332A!important}
+html.dark .editormd-toolbar a,
+html.dark .editormd-toolbar i,
+html.dark .editormd-menu li a{color:#BDB6A6!important}
+html.dark .editormd-toolbar a:hover,
+html.dark .editormd-toolbar a.active,
+html.dark .editormd-menu li a:hover{color:#F2EEE4!important;background:#2A2620!important}
+html.dark .editormd-divider{border-color:#38332A!important}
+html.dark .CodeMirror{background:#14130F!important;color:#F2EEE4!important}
+html.dark .CodeMirror-gutters{background:#1E1C18!important;border-right-color:#38332A!important}
+html.dark .CodeMirror-linenumber{color:#A9A292!important}
+html.dark .CodeMirror-cursor{border-left-color:#F2EEE4!important}
+html.dark .CodeMirror-selected,
+html.dark .CodeMirror-focused .CodeMirror-selected{background:#2A2620!important}
+html.dark .editormd-preview,
+html.dark .editormd-preview-container,
+html.dark .markdown-body{background:#14130F!important;color:#F2EEE4!important}
+html.dark .markdown-body a{color:#A9C7F5!important}
+html.dark .markdown-body code,
+html.dark .markdown-body pre{background:#1E1C18!important;color:#F2EEE4!important}
+html.dark .markdown-body blockquote{color:#BDB6A6!important;border-left-color:#38332A!important}
+html.dark .markdown-body hr{border-color:#38332A!important}
+html.dark .markdown-body table th,
+html.dark .markdown-body table td{border-color:#38332A!important}
+html.dark .editormd-preview-close{color:#BDB6A6!important}
+html.dark .editormd{background:#14130F!important}
+html.dark .CodeMirror-empty,
+html.dark .CodeMirror-placeholder{color:#BDB6A6!important}
+html.dark .CodeMirror pre.CodeMirror-placeholder{color:#BDB6A6!important}
+/* light mode: line numbers were rgb(153,153,153) on white = 2.85 */
+html:not(.dark) .CodeMirror-linenumber{color:#6B6256!important}
