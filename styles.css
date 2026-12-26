@@ -1,0 +1,82 @@
+:root{ --bg:#f6f2ea; --card:#fffdf8; --ink:#1c1a17; --ink-2:#57534c; --line:#e2dbcd; --brand:#0b5d4a; --brand-ink:#fff; }
+html.dark{ --bg:#14130f; --card:#1e1c18; --ink:#f2eee4; --ink-2:#bdb6a6; --line:#38332a; --brand:#57c9a8; --brand-ink:#0f2b23; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.6}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.brand{margin:0;font-size:20px;font-weight:700}
+.bar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.icon-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-width:44px;height:40px;padding:0 12px;font:inherit;font-size:14px;cursor:pointer}
+.wrap{padding:12px}
+.msg{margin:0 0 10px;background:#e2f2ec;color:#0b5d4a;padding:8px 12px;border-radius:10px;font-size:14px}
+html.dark .msg{background:#17342c;color:#57c9a8}
+.note{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+.foot{padding:10px 14px 24px;text-align:center;font-size:13px;color:var(--ink-2)}
+.foot a{color:var(--brand)}
+/* RTL على واجهة المحرر */
+.editormd{direction:rtl;text-align:right;border-color:var(--line);background:var(--card)}
+.editormd-toolbar{text-align:right}
+.editormd-menu{right:auto;left:0}
+.editormd-preview{direction:rtl;text-align:right}
+.CodeMirror{direction:rtl;text-align:right;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,monospace;font-size:14px}
+.CodeMirror-lines{direction:rtl}
+.editormd-preview-container{font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif}
+.editormd-form input[type=text],.editormd-form textarea{direction:rtl}
+@media (max-width:420px){ .wrap{padding:8px} .brand{font-size:18px} .icon-btn{font-size:13px;padding:0 9px} }
+
+/* الكود والأكواد: اتجاه LTR معزول عشان المتصفح ما يعيدش ترتيبه جوه سياق عربي */
+.editormd-preview-container code,
+.editormd-preview-container pre,
+.editormd-preview-container kbd,
+.editormd-preview-container samp,
+.markdown-body code,
+.markdown-body pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+.editormd-preview-container pre code { direction: ltr; unicode-bidi: isolate; text-align: left; }
+/* الجداول: ما تتقطعش على الموبايل */
+.editormd-preview-container table,
+.markdown-body table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.editormd-dialog .markdown-body { max-width: 100%; overflow-x: auto; }
+.editormd-dialog .editormd-dialog-container { max-width: 96vw; }
+/* المحرر: اتجاه كل سطر يتبع أول حرف قوي فيه (عربي = RTL، كود = LTR) */
+.CodeMirror { direction: rtl; text-align: right; }
+.CodeMirror-line, .CodeMirror-code pre, .CodeMirror pre, .CodeMirror-code div { unicode-bidi: plaintext; text-align: start; }
+
+/* الحوارات (المساعدة وغيرها) كانت بعرض ٨٤٠ بكسل ثابت وبتطلع بره الشاشة على الموبايل.
+   نخليها محصورة فى عرض الشاشة دايمًا. */
+.editormd-dialog {
+  width: auto !important;
+  max-width: calc(100vw - 24px) !important;
+  left: 12px !important;
+  right: 12px !important;
+  top: 56px !important;
+  bottom: auto !important;
+  max-height: calc(100vh - 88px) !important;
+  overflow: auto !important;
+}
+.editormd-dialog .markdown-body { max-width: 100% !important; }
+.editormd-dialog .markdown-body table { max-width: 100% !important; }
+/* عنوان الحوار كان بيتغطى بزرار الإغلاق × — نزق العنوان بعيد عنه */
+.editormd-dialog .editormd-dialog-header { padding-inline-start: 44px !important; padding-inline-end: 12px !important; }
+.editormd-dialog .editormd-dialog-close { inset-inline-end: 8px !important; }
+/* خط عربى واحد لكل حاجة فى المحرر.
+   الخط القديم كان مونوسبيس/CJK فى أول القائمة، والعربى كان بيتقطع عند حدود التوكنات
+   لأن كل span كان بياخد خط fallback مختلف. دلوقتى كل التوكنات بتورّث نفس الخط. */
+.CodeMirror, .CodeMirror pre, .CodeMirror-code, .CodeMirror-line,
+.CodeMirror-code span, .CodeMirror-line span, .CodeMirror span {
+  font-family: Tahoma, "Segoe UI", system-ui, -apple-system, Arial, "Consolas", monospace !important;
+}
+.CodeMirror span { font-family: inherit !important; }
+
+/* حجم خط المحرر ١٤ بكسل فى كل مكان — كان ١٥ فى CSS و١٣ فى مكتبة المحرر والرسم ١٤ */
+.CodeMirror, .CodeMirror pre, .CodeMirror-code, .CodeMirror-line,
+.CodeMirror-code pre, .CodeMirror-lines, .CodeMirror-line span, .CodeMirror-code span { font-size: 14px !important; line-height: 1.7 !important; }
